@@ -1,39 +1,48 @@
-Vitality Project
-Project for the Hardware 2 Course. Group 9. TXL24S1-A. 2024-2025
-To setup your Pico
-You need to have git installed. Make sure that you have python installed and that is in the path. You can verify this in terminal
-by running python --version or python3 --version. If you see python version then python is in the path.
-You also need to have mpremote installed. To install mpremote:
+# Vitality Project
 
+Project for the Hardware 2 course  
+**Group 9 · TXL24S1-A · 2024–2025**
 
-pip install mpremote
-or
+## Prerequisites
 
+- **Git**
+- **Python**, available in your PATH. Verify with:
+  ```bash
+  python --version    # or: python3 --version
+  ```
+- **mpremote**:
+  ```bash
+  pip install mpremote    # or: python -m pip install mpremote
+  ```
+  On newer Ubuntu versions, use `pipx install mpremote`.
 
-python -m pip install mpremote
+## Setting up the Pico
 
+1. Open a terminal, `cd` to where you want the project, and clone it:
+   ```bash
+   git clone --recurse-submodules https://github.com/mustah21/BPM-PICO-DETECTOR.git
+   cd BPM-PICO-DETECTOR
+   ```
+2. Connect the Pico via USB.
+3. Go to the `installers` directory and run the installer:
+   ```bash
+   cd installers
+   .\install.cmd     # Windows (PowerShell or cmd)
+   ./install.sh      # Linux, macOS or Git Bash
+   ```
 
-When the prerequisites are met then you can install the project and the libraries to your Pico.
-Check out the repository and install libraries
-Start a terminal, go to (use cd command) the directory where you want to copy the project to. Then run:
-git clone --recurse-submodules https://gitlab.metropolia.fi/timursi/vitality.git
-Go to the installers directory and run:
+## Updating submodules
 
+The repository stores a specific commit ID for each submodule, so new changes in a submodule are not applied automatically. To fetch the latest version:
 
-.\install.cmd if you use Windows PowerShell or cmd
-
-
-./install.sh if you use Linux, OSX or GitBash
-
-
-Pull submodule updates
-When a submodule is added a commit id is stored to the repository where the module is set up.
-If the submodule is updated the updates aren't automatically applied to the repository. To get the
-updates run:
+```bash
 git submodule update --recursive --remote
-After this command you have the latest commit in your local copy of the submodule.
-Note that if you do git diff right after update you see only one changed
-line. The line shows that submodule commit id has changed.
-To apply the changes to your remote you must add the changed submodule
-with git add and commit. After the commit you will see a different
-commit id next to the submodule when you view the remote repository in the browser.
+```
+
+Running `git diff` now shows one changed line per updated submodule: its commit ID. To apply the update to the remote repository, commit and push it:
+
+```bash
+git add <submodule-path>
+git commit -m "Update submodule"
+git push
+```
