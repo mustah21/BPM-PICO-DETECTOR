@@ -1,7 +1,35 @@
 # Vitality Project
 
-Project for the Hardware 2 course  
-**Group 9 · TXL24S1-A · 2024–2025**
+A heart rate monitor built on the Raspberry Pi Pico W for the Hardware 2 course.  
+2024–2025
+
+The device samples a pulse sensor at 250 Hz, detects heartbeats, blinks an LED and shows the results on an OLED display.
+
+## Features
+
+- Live BPM with a beating heart icon and pulse graph
+- Heart rate variability analysis (mean PPI, SDNN, RMSSD)
+- Measurement history stored on the Pico
+- Menu controlled with a rotary encoder
+
+## Project files
+
+Each main class is kept in its own file.
+
+| File | Contents |
+|---|---|
+| `main.py` | `Menusystem`: menu, screens and program start |
+| `HeartBeatDetector.py` | `HeartbeatDetector`: sampling, beat detection, BPM and artifact filtering |
+| `HRVAnalyzer.py` | `HRVAnalyzer`: HRV calculation and history |
+| `Rotary.py` | `Rotary`: rotary encoder rotation and button |
+| `Button.py` | Button handling |
+| `led.py` | LED control |
+| `Timer.py` | Timing helpers |
+| `fifo.py` | FIFO buffer |
+| `filefifo.py` | FIFO that reads data from a file |
+| `piotimer.py` | Hardware timer using the Pico's PIO |
+| `history.txt` | Saved measurement results |
+| `lib/` | External libraries (`ssd1306`, `umqtt.simple`, `ssl`) |
 
 ## Prerequisites
 
